@@ -9,7 +9,8 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 # A tidy status bar: fixed clock, full battery, no notification icons. Not every image has it, so it may fail.
 adb shell settings put global sysui_demo_allowed 1 || true
-demo() { adb shell am broadcast -a com.android.systemui.demo "$@" >/dev/null || true; }
+sleep 2
+demo() { adb shell am broadcast -a com.android.systemui.demo "$@" >/dev/null || true; sleep 1; }
 demo -e command enter
 demo -e command clock -e hhmm 0900
 demo -e command battery -e level 100 -e plugged false
