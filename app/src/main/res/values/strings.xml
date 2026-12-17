@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Scout</string>
+    <string name="sign_in_title">Scout</string>
+    <string name="sign_in_about">Code with free AI models, on this phone or on your PC.</string>
+    <string name="sign_in_button">Sign in with ScoutCode</string>
+    <string name="sign_in_waiting">Finish signing in in the browser.</string>
+    <string name="sign_in_cancelled">Sign-in was cancelled in the browser.</string>
+    <string name="sign_in_mismatch">The sign-in answer did not match this request. Try again.</string>
+    <string name="signed_out_refused">ScoutCode refused this sign-in. Sign in again.</string>
+    <string name="prompt_hint">Ask Scout</string>
+    <string name="send">Send</string>
+    <string name="stop">Stop</string>
+    <string name="new_chat">New chat</string>
+    <string name="sign_out">Sign out</string>
+    <string name="menu">Menu</string>
+    <string name="choose_model">Choose a model</string>
+    <string name="model_loading">Loading models…</string>
+    <string name="model_none">No models</string>
+    <string name="model_free">Free</string>
+    <string name="retry">Try again</string>
+    <string name="empty_chat">What are we building?</string>
+</resources>
