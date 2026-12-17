@@ -26,6 +26,18 @@ Kept few on purpose: Compose, `androidx.browser` (sign-in tab), coroutines. HTTP
 - `AppState`: the one state holder the screens draw from; lives as long as the process.
 - `ui/`: Compose screens. Every string the user sees is in `res/values/strings.xml`.
 
+## Design (the owner's direction)
+
+- Round edges on everything: corners come from `Round` in `ui/Theme.kt` (12dp at the smallest); no square boxes.
+- Idiot-proof. Assume a first-time user with one thumb:
+  - Anything that loses work or can't be undone asks first, in plain words that say what will be lost.
+  - No dead ends: every error says what happened and has a button for the next step (retry, sign in again).
+  - Nothing can be pressed twice or in the wrong state: disable or swap the control (Send becomes Stop).
+  - Every state has a screen: loading, empty, offline, failed. Never a blank page or a spinner with no words.
+  - Touch targets at least 48dp. No gestures as the only way to do something.
+- It should feel like a stable, clean Android app: system back, edge-to-edge and the keyboard all behave as Android
+  users expect. Light on features rather than clever.
+
 ## The site's side
 
 - Sign-in is client `scout-android` with the redirect `dev.scoutcode.android:/oauth` (`ANDROID_CLIENT_ID`,
@@ -36,7 +48,7 @@ Kept few on purpose: Compose, `androidx.browser` (sign-in tab), coroutines. HTTP
 
 ## Plan
 
-1. Sign-in and a plain chat with ScoutCode's models (done, unproven until CI and a phone say so).
+1. Sign-in and a plain chat with ScoutCode's models (written, CI builds it; not yet tried on a phone, and the site's side isn't deployed).
 2. Agent loop and file tools: the app's own folder, and folders picked with Android's folder picker.
 3. Shell: Android's own `sh`, then Termux when it is installed (its run-command service; projects in Termux's home).
 4. Remote for the PC: needs a new protocol on the site and desktop, since ScoutMote only mirrors the PC's open chat.

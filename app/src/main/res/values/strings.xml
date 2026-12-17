@@ -13,6 +13,9 @@
     <string name="stop">Stop</string>
     <string name="new_chat">New chat</string>
     <string name="sign_out">Sign out</string>
+    <string name="sign_out_title">Sign out of Scout?</string>
+    <string name="sign_out_body">This chat isn\'t saved, so it will be gone.</string>
+    <string name="cancel">Cancel</string>
     <string name="menu">Menu</string>
     <string name="choose_model">Choose a model</string>
     <string name="model_loading">Loading models…</string>

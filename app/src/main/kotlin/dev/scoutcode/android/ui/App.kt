@@ -20,6 +20,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -120,6 +121,7 @@ private fun TopBar(state: AppState) {
         }
         Box {
             var open by remember { mutableStateOf(false) }
+            var confirmSignOut by remember { mutableStateOf(false) }
             TextButton(onClick = { open = true }) { Text(stringResource(R.string.menu)) }
             DropdownMenu(open, onDismissRequest = { open = false }) {
                 DropdownMenuItem(text = { Text(stringResource(R.string.new_chat)) }, onClick = {
@@ -127,9 +129,23 @@ private fun TopBar(state: AppState) {
                     open = false
                 })
                 DropdownMenuItem(text = { Text(stringResource(R.string.sign_out)) }, onClick = {
-                    state.signOut()
+                    confirmSignOut = true
                     open = false
                 })
+            }
+            if (confirmSignOut) {
+                AlertDialog(
+                    onDismissRequest = { confirmSignOut = false },
+                    title = { Text(stringResource(R.string.sign_out_title)) },
+                    text = { Text(stringResource(R.string.sign_out_body)) },
+                    confirmButton = {
+                        TextButton(onClick = {
+                            confirmSignOut = false
+                            state.signOut()
+                        }) { Text(stringResource(R.string.sign_out)) }
+                    },
+                    dismissButton = { TextButton(onClick = { confirmSignOut = false }) { Text(stringResource(R.string.cancel)) } },
+                )
             }
         }
     }

@@ -1,9 +1,12 @@
 package dev.scoutcode.android.ui
 
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Shapes
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
 
 /** The desktop app's dark palette: warm ink, off-white text. */
 object ScoutColors {
@@ -35,7 +38,16 @@ private val Scheme = darkColorScheme(
     onError = ScoutColors.Ink,
 )
 
+/** Round edges everywhere: menus, dialogs, sheets and cards take their corners from here. */
+private val Round = Shapes(
+    extraSmall = RoundedCornerShape(12.dp),
+    small = RoundedCornerShape(14.dp),
+    medium = RoundedCornerShape(18.dp),
+    large = RoundedCornerShape(24.dp),
+    extraLarge = RoundedCornerShape(28.dp),
+)
+
 @Composable
 fun ScoutTheme(content: @Composable () -> Unit) {
-    MaterialTheme(colorScheme = Scheme, content = content)
+    MaterialTheme(colorScheme = Scheme, shapes = Round, content = content)
 }
