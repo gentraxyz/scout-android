@@ -5,7 +5,10 @@ plugins {
 
 android {
     namespace = "dev.scoutcode.android"
-    compileSdk = 36
+    // Compose 1.13 needs the 37.1 APIs to compile against; what the app targets at run time is a separate choice.
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
 
     defaultConfig {
         applicationId = "dev.scoutcode.android"
