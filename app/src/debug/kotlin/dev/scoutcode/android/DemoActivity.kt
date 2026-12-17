@@ -1,7 +1,9 @@
 package dev.scoutcode.android
 
+import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import dev.scoutcode.android.api.Model
@@ -14,7 +16,8 @@ import dev.scoutcode.android.ui.ScoutTheme
  */
 class DemoActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
-        enableEdgeToEdge()
+        // The app is always dark, so the status and navigation bar icons are always light.
+        enableEdgeToEdge(SystemBarStyle.dark(Color.TRANSPARENT), SystemBarStyle.dark(Color.TRANSPARENT))
         super.onCreate(savedInstanceState)
         val models = listOf(Model("deepseek-v4.1-flash", "DeepSeek v4.1 Flash", true))
         val question = ChatLine(true, "Why does my Python script say list index out of range?")
