@@ -7,6 +7,11 @@ out=screenshots
 mkdir -p "$out"
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 
+# A fresh emulator's launcher is often still starting and puts "isn't responding" over the app: no such dialogs, and
+# a moment for it to settle.
+adb shell settings put global hide_error_dialogs 1 || true
+sleep 20
+
 # A tidy status bar: fixed clock, full battery, no notification icons. Not every image has it, so it may fail.
 adb shell settings put global sysui_demo_allowed 1 || true
 sleep 2
@@ -19,7 +24,9 @@ demo -e command notifications -e visible false
 
 shot() {
   adb shell am start -W -S -n dev.scoutcode.android/.DemoActivity --es screen "$1"
-  sleep 5
+  sleep 4
+  adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null || true
+  sleep 2
   adb exec-out screencap -p > "$out/$1.png"
   test -s "$out/$1.png"
 }
