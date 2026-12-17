@@ -13,6 +13,14 @@ itself, so there is no `kotlin-android` plugin, and the Compose plugin's version
 Code written here has not been compiled until CI says so. After a push, read the run (`gh run watch`, `gh run view
 --log-failed`) and fix what it reports before calling a change done.
 
+## Pictures of the screens
+
+`gh workflow run screenshots.yml` draws the real screens on an emulator (about 4 minutes) through the debug-only
+`DemoActivity` (`app/src/debug`, made-up content from `AppState.demo`) and `scripts/screenshots.sh`. Download them with
+`gh run download <id> -n screenshots`, look at every picture before using it (the emulator sometimes puts its own
+dialogs on top), and copy them to `docs/screenshots/` for the README. A new screen or state gets a `screen` value in
+`DemoActivity` and a `shot` line in the script. Use it to check UI changes, since nothing renders on the owner's PC.
+
 ## Dependencies
 
 Kept few on purpose: Compose, `androidx.browser` (sign-in tab), coroutines. HTTP is `HttpURLConnection` and JSON is
