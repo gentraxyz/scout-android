@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <application>
+        <!-- Debug builds only: draws the screens with made-up content for scripts/screenshots.sh. Exported so adb can open it. -->
+        <activity
+            android:name=".DemoActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize"
+            tools:ignore="ExportedActivity" />
+    </application>
+</manifest>

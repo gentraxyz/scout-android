@@ -171,5 +171,15 @@ class AppState private constructor(private val context: Context) {
 
         fun get(context: Context): AppState =
             instance ?: synchronized(this) { instance ?: AppState(context.applicationContext).also { instance = it } }
+
+        /** A made-up signed-in state for screenshots (the debug build's DemoActivity). It never talks to the network. */
+        internal fun demo(context: Context, models: List<Model>, lines: List<ChatLine>, running: Boolean): AppState =
+            AppState(context.applicationContext).apply {
+                account = Account("", "scout")
+                this.models = models
+                model = models.firstOrNull()
+                this.lines += lines
+                this.running = running
+            }
     }
 }
